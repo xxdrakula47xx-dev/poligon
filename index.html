@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Красивая Змейка</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐍</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> ЗМЕЙКА <span class="highlight">PRO</span></h1>
+            <p class="subtitle">Классическая игра с современным дизайном</p>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <div class="game-header">
+                    <div class="score-board">
+                        <div class="score">
+                            <i class="fas fa-star"></i>
+                            <span>Очки: <strong id="score">0</strong></span>
+                        </div>
+                        <div class="high-score">
+                            <i class="fas fa-trophy"></i>
+                            <span>Рекорд: <strong id="high-score">0</strong></span>
+                        </div>
+                        <div class="level">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Уровень: <strong id="level">1</strong></span>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button id="start-btn" class="btn btn-start">
+                            <i class="fas fa-play"></i> Старт
+                        </button>
+                        <button id="pause-btn" class="btn btn-pause">
+                            <i class="fas fa-pause"></i> Пауза
+                        </button>
+                        <button id="reset-btn" class="btn btn-reset">
+                            <i class="fas fa-redo"></i> Заново
+                        </button>
+                        <button id="help-btn" class="btn btn-help">
+                            <i class="fas fa-question-circle"></i> Помощь
+                        </button>
+                    </div>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <div id="phrase-container"></div>
+                    <canvas id="game-canvas" width="800" height="500"></canvas>
+                    <div class="game-overlay" id="game-overlay">
+                        <h2>Готовы?</h2>
+                        <p>Нажми <strong>Старт</strong> и не тупи</p>
+                        <p>Стрелки или WASD. Погнали.</p>
+                    </div>
+                </div>
+
+                <div class="game-footer">
+                    <div class="instructions">
+                        <h3><i class="fas fa-info-circle"></i> Управление</h3>
+                        <div class="keys">
+                            <div class="key-row">
+                                <div class="key"><i class="fas fa-arrow-up"></i> <span>Вверх</span></div>
+                                <div class="key"><i class="fas fa-arrow-left"></i> <span>Влево</span></div>
+                                <div class="key"><i class="fas fa-arrow-down"></i> <span>Вниз</span></div>
+                                <div class="key"><i class="fas fa-arrow-right"></i> <span>Вправо</span></div>
+                            </div>
+                            <div class="key-row">
+                                <div class="key">W</div>
+                                <div class="key">A</div>
+                                <div class="key">S</div>
+                                <div class="key">D</div>
+                            </div>
+                        </div>
+                        <p class="tip">Съедайте яблоки <i class="fas fa-apple-alt" style="color: #e74c3c;"></i> чтобы расти и набирать очки</p>
+                    </div>
+                    <div class="stats">
+                        <h3><i class="fas fa-chart-bar"></i> Статистика</h3>
+                        <ul>
+                            <li>Длина змейки: <span id="snake-length">1</span></li>
+                            <li>Съедено яблок: <span id="apples-eaten">0</span></li>
+                            <li>Время игры: <span id="game-time">00:00</span></li>
+                            <li>Скорость: <span id="speed">1x</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="card">
+                    <h3><i class="fas fa-crown"></i> Лидеры</h3>
+                    <ol id="leaderboard">
+                        <li>Алексей - 2450</li>
+                        <li>Мария - 1980</li>
+                        <li>Иван - 1650</li>
+                        <li>Ольга - 1420</li>
+                        <li>Дмитрий - 1200</li>
+                    </ol>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-gem"></i> Бонусы</h3>
+                    <div class="bonuses">
+                        <div class="bonus-item">
+                            <i class="fas fa-apple-alt" style="color: #e74c3c;"></i>
+                            <span>Обычное яблоко +10</span>
+                        </div>
+                        <div class="bonus-item">
+                            <i class="fas fa-apple-alt" style="color: #f39c12;"></i>
+                            <span>Золотое яблоко +50</span>
+                        </div>
+                        <div class="bonus-item">
+                            <i class="fas fa-bolt" style="color: #f1c40f;"></i>
+                            <span>Ускорение на 5 сек</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-sliders-h"></i> Настройки</h3>
+                    <div class="settings">
+                        <label>
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span>Звуки</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="grid-toggle" checked>
+                            <span>Сетка</span>
+                        </label>
+                        <label>
+                            <input type="range" id="speed-slider" min="1" max="5" value="1">
+                            <span>Скорость: <span id="speed-value">1</span>x</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Создано с <i class="fas fa-heart" style="color: #e74c3c;"></i> для любителей классических игр</p>
+            <p class="footer-links">
+                <a href="#"><i class="fab fa-github"></i> GitHub</a> |
+                <a href="#"><i class="fas fa-code"></i> Исходный код</a> |
+                <a href="#"><i class="fas fa-envelope"></i> Обратная связь</a>
+            </p>
+        </footer>
+    </div>
+
+    <div class="modal" id="help-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-question-circle"></i> Как играть</h2>
+            <div class="modal-body">
+                <div class="help-section">
+                    <h3>Цель игры</h3>
+                    <p>Управляйте змейкой, чтобы съедать яблоки и набирать очки. С каждым съеденным яблоком змейка растёт. Избегайте столкновений со стенами и с собственным телом.</p>
+                </div>
+                <div class="help-section">
+                    <h3>Управление</h3>
+                    <ul>
+                        <li><strong>Стрелки</strong> или <strong>WASD</strong> - движение</li>
+                        <li><strong>Пробел</strong> - пауза/продолжить</li>
+                        <li><strong>Enter</strong> - перезапуск игры</li>
+                    </ul>
+                </div>
+                <div class="help-section">
+                    <h3>Особенности</h3>
+                    <ul>
+                        <li>Золотые яблоки дают больше очков</li>
+                        <li>С каждым уровнем скорость увеличивается</li>
+                        <li>Игра сохраняет ваш рекорд в браузере</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
